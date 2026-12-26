@@ -1,0 +1,117 @@
+{%- comment -%}
+  Category Overview Section
+  Compact informational format explaining the 4 tape categories without repeating product cards, prices, or product images.
+{%- endcomment -%}
+
+<section class="section-spacing category-showcase-section" aria-label="Tape Categories">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">{{ section.settings.badge | default: 'Packaging Categories' }}</div>
+      <h2 class="section-title">{{ section.settings.title | default: 'BOPP Packaging Tape Formats' }}</h2>
+      <p class="section-subtitle">
+        {{ section.settings.subtitle | default: 'Overview of the four commercial tape formats engineered for carton sealing and logistics.' }}
+      </p>
+    </div>
+
+    <div class="category-info-grid">
+      <!-- 1. Transparent BOPP -->
+      <div class="category-info-tile">
+        <div class="category-info-icon" style="background:#EFF6FF; color:#1D4ED8;">
+          {% render 'icon', name: 'layers' %}
+        </div>
+        <div class="category-info-body">
+          <span class="category-info-chip badge-clear">Clear BOPP</span>
+          <h3 class="category-info-title">Transparent Tape</h3>
+          <p class="category-info-desc">
+            Optical clarity for box sealing over printed packaging, outer labels, and automated barcode scanning.
+          </p>
+          <div class="category-info-specs">
+            <span>48mm / 72mm Widths</span> &bull; <span>Clear Backing</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Brown BOPP -->
+      <div class="category-info-tile">
+        <div class="category-info-icon" style="background:#FEF3C7; color:#92400E;">
+          {% render 'icon', name: 'shield-check' %}
+        </div>
+        <div class="category-info-body">
+          <span class="category-info-chip badge-kraft">Kraft Tan</span>
+          <h3 class="category-info-title">Brown Carton Tape</h3>
+          <p class="category-info-desc">
+            Natural kraft tan finish matching standard corrugated cardboard for uniform carton appearance.
+          </p>
+          <div class="category-info-specs">
+            <span>48mm / 72mm Widths</span> &bull; <span>Corrugate Match</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Fragile Printed -->
+      <div class="category-info-tile">
+        <div class="category-info-icon" style="background:#FEE2E2; color:#B91C1C;">
+          {% render 'icon', name: 'award' %}
+        </div>
+        <div class="category-info-body">
+          <span class="category-info-chip badge-fragile">Warning Print</span>
+          <h3 class="category-info-title">Fragile Printed Tape</h3>
+          <p class="category-info-desc">
+            High-contrast red-on-white security imprint alerting transit carriers and warehouse handlers to delicate goods.
+          </p>
+          <div class="category-info-specs">
+            <span>48mm Standard</span> &bull; <span>Carrier Notice</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Handle With Care Printed -->
+      <div class="category-info-tile">
+        <div class="category-info-icon" style="background:#FFEDD5; color:#C2410C;">
+          {% render 'icon', name: 'truck' %}
+        </div>
+        <div class="category-info-body">
+          <span class="category-info-chip badge-care">Caution Legend</span>
+          <h3 class="category-info-title">Handle With Care Tape</h3>
+          <p class="category-info-desc">
+            Vivid amber-orange caution tape signaling handling care, preventing improper pallet stacking and drop damages.
+          </p>
+          <div class="category-info-specs">
+            <span>48mm Standard</span> &bull; <span>Logistics Notice</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Category Overview",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Section Badge",
+      "default": "Packaging Categories"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "BOPP Packaging Tape Formats"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Overview of the four commercial tape formats engineered for carton sealing and logistics."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category Overview"
+    }
+  ]
+}
+{% endschema %}

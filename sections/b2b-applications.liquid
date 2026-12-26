@@ -1,0 +1,185 @@
+{%- comment -%}
+  B2B Applications & Tape Selection Guide
+  Professional commercial guide explaining the 4 tape categories and their fulfillment applications.
+  Configurable through Shopify Theme Editor without unsupported claims.
+{%- endcomment -%}
+
+<section class="section-spacing b2b-applications-section" aria-label="Commercial Applications">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">{{ section.settings.badge | default: 'Commercial Operations' }}</div>
+      <h2 class="section-title">{{ section.settings.title | default: 'Tape Selection & Application Guide' }}</h2>
+      <p class="section-subtitle">
+        {{ section.settings.subtitle | default: 'Select the optimal BOPP film backing, adhesive formulation, and warning legend for your packaging workflow.' }}
+      </p>
+    </div>
+
+    <div class="applications-grid">
+      <!-- Application 1: Transparent BOPP -->
+      <div class="application-card">
+        <div class="application-header">
+          <div class="application-icon-chip" style="background:#EFF6FF; color:#1D4ED8;">
+            {% render 'icon', name: 'layers' %}
+          </div>
+          <div>
+            <h3 class="application-title">Transparent BOPP Packaging Tape</h3>
+            <span class="application-target">Fulfillment &amp; Barcode Scanning</span>
+          </div>
+        </div>
+        <p class="application-summary">
+          Designed for standard parcel fulfillment, branded outer packaging, and automated case taping where label visibility is essential.
+        </p>
+        <div class="application-specs-list">
+          <div class="spec-row-item">
+            <strong>Recommended Substrates:</strong>
+            <span>Standard single &amp; double-wall corrugated cartons, white mailers</span>
+          </div>
+          <div class="spec-row-item">
+            <strong>Key Benefit:</strong>
+            <span>Optical clarity enables automated barcode scanning through tape</span>
+          </div>
+          <div class="spec-row-item">
+            <strong>Dispenser Type:</strong>
+            <span>Manual pistol-grip guns &amp; high-speed automated carton sealers</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Application 2: Brown BOPP -->
+      <div class="application-card">
+        <div class="application-header">
+          <div class="application-icon-chip" style="background:#FEF3C7; color:#92400E;">
+            {% render 'icon', name: 'shield-check' %}
+          </div>
+          <div>
+            <h3 class="application-title">Brown BOPP Packaging Tape</h3>
+            <span class="application-target">Heavy-Duty &amp; Recycled Corrugate</span>
+          </div>
+        </div>
+        <p class="application-summary">
+          Matches natural kraft paperboards while offering the carton sealing reliability and moisture resistance of biaxially oriented polypropylene film.
+        </p>
+        <div class="application-specs-list">
+          <div class="spec-row-item">
+            <strong>Recommended Substrates:</strong>
+            <span>Corrugated cartons, paperboard boxes, general export parcels</span>
+          </div>
+          <div class="spec-row-item">
+            <strong>Key Benefit:</strong>
+            <span>Uniform kraft appearance matching standard corrugate cartons</span>
+          </div>
+          <div class="spec-row-item">
+            <strong>Dispenser Type:</strong>
+            <span>Standard manual tape dispensers and case sealing equipment</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Application 3: Fragile Printed -->
+      <div class="application-card">
+        <div class="application-header">
+          <div class="application-icon-chip" style="background:#FEE2E2; color:#B91C1C;">
+            {% render 'icon', name: 'award' %}
+          </div>
+          <div>
+            <h3 class="application-title">Fragile Printed Warning Tape</h3>
+            <span class="application-target">Delicate &amp; High-Value Freight</span>
+          </div>
+        </div>
+        <p class="application-summary">
+          Dual-function tape providing carton sealing and continuous safety messaging without requiring secondary adhesive labels.
+        </p>
+        <div class="application-specs-list">
+          <div class="spec-row-item">
+            <strong>Recommended Substrates:</strong>
+            <span>Electronics boxes, laboratory glassware, instruments, cosmetics</span>
+          </div>
+          <div class="spec-row-item">
+            <strong>Key Benefit:</strong>
+            <span>High-contrast red legend alerts handlers across all transit hubs</span>
+          </div>
+          <div class="spec-row-item">
+            <strong>Dispenser Type:</strong>
+            <span>Standard manual tape dispensers and packaging equipment</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Application 4: Handle With Care -->
+      <div class="application-card">
+        <div class="application-header">
+          <div class="application-icon-chip" style="background:#FFEDD5; color:#C2410C;">
+            {% render 'icon', name: 'truck' %}
+          </div>
+          <div>
+            <h3 class="application-title">Handle With Care Printed Tape</h3>
+            <span class="application-target">Logistics &amp; Carrier Staging</span>
+          </div>
+        </div>
+        <p class="application-summary">
+          High-visibility caution tape instructing dockworkers, parcel carriers, and warehouse staff to prevent rough handling and crushing.
+        </p>
+        <div class="application-specs-list">
+          <div class="spec-row-item">
+            <strong>Recommended Substrates:</strong>
+            <span>Palletized master cartons, upright orientation freight, heavy parcels</span>
+          </div>
+          <div class="spec-row-item">
+            <strong>Key Benefit:</strong>
+            <span>Immediate visual caution recognition during cross-docking</span>
+          </div>
+          <div class="spec-row-item">
+            <strong>Dispenser Type:</strong>
+            <span>Standard manual tape dispensers and packaging equipment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Commercial Technical Note -->
+    <div class="b2b-guideline-box">
+      <div class="guideline-content">
+        <h4>Commercial Packaging Best Practices:</h4>
+        <p>
+          Ensure corrugated carton surfaces are clean and dry prior to application. Apply uniform pressure along center seams for consistent carton closure. Exact roll lengths, core dimensions, and adhesive specifications are configurable per product in Shopify Admin.
+        </p>
+      </div>
+      <div class="guideline-action">
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn-secondary btn-sm">
+          Browse All Tapes &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "B2B Applications Guide",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Section Badge",
+      "default": "Commercial Operations"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Tape Selection & Application Guide"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Select the optimal BOPP film backing, adhesive formulation, and warning legend for your packaging workflow."
+    }
+  ],
+  "presets": [
+    {
+      "name": "B2B Applications Guide"
+    }
+  ]
+}
+{% endschema %}

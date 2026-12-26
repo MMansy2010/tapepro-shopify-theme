@@ -1,0 +1,22 @@
+{%- comment -%}
+  Main Page Section (General, Specifications, Wholesale Quote)
+{%- endcomment -%}
+
+<section class="section-spacing" aria-label="Page Content">
+  <div class="container" style="max-width:960px;">
+    <div class="section-header text-left">
+      <h1 class="section-title">{{ page.title | default: 'TapePro Packaging Solutions' }}</h1>
+    </div>
+
+    <div style="background:#FFFFFF; border:1px solid var(--color-border); border-radius:12px; padding:2.5rem; line-height:1.7; color:#334155;">
+      {{ page.content | default: '<p>TapePro provides biaxially oriented polypropylene (BOPP) carton sealing tapes suitable for commercial fulfillment, automated taping machinery, and warehouse logistics. Specifications are configurable in Shopify Admin.</p>' }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page Content",
+  "settings": []
+}
+{% endschema %}

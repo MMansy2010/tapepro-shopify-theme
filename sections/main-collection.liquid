@@ -1,0 +1,88 @@
+{%- comment -%}
+  Main Collection Section
+  Features category banner, filter toolbar, responsive product grid, and clear onboarding placeholders
+{%- endcomment -%}
+
+<section class="section-spacing" aria-label="Collection Products">
+  <div class="container">
+    <div class="section-header text-left">
+      <div class="section-tag">Catalog</div>
+      <h1 class="section-title">{{ collection.title | default: 'Industrial BOPP Packaging Tapes' }}</h1>
+      <p class="section-subtitle">
+        {{ collection.description | default: 'Heavy-duty biaxially oriented polypropylene packaging tapes. Configurable in clear, brown kraft, fragile, and caution prints for commercial shipping.' }}
+      </p>
+    </div>
+
+    <!-- Collection Toolbar -->
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--color-border); margin-bottom:2rem;">
+      <div style="font-size:0.9rem; font-weight:600; color:#64748B;">
+        Showing <strong>{{ collection.products_count | default: 4 }}</strong> commercial tape product(s)
+      </div>
+
+      <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+        <span style="font-size:0.85rem; color:#64748B; font-weight:600;">Catalog:</span>
+        <a href="{{ routes.all_products_collection_url }}" class="badge badge-warning">All Products</a>
+        {%- if collections['transparent-bopp'] != blank -%}
+          <a href="{{ collections['transparent-bopp'].url }}" class="badge badge-primary">Transparent</a>
+        {%- endif -%}
+        {%- if collections['brown-bopp'] != blank -%}
+          <a href="{{ collections['brown-bopp'].url }}" class="badge badge-primary">Brown</a>
+        {%- endif -%}
+        {%- if collections['printed-tapes'] != blank -%}
+          <a href="{{ collections['printed-tapes'].url }}" class="badge badge-primary">Printed</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="products-grid">
+      {%- if collection.products.size > 0 -%}
+        {%- for product in collection.products -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      {%- else -%}
+        <!-- Clearly labeled demo placeholders when the collection has no products yet -->
+        {%- assign demo_titles = "Transparent BOPP Tape,Brown BOPP Tape,Fragile Printed Tape,Handle With Care Tape" | split: "," -%}
+        {%- assign demo_svgs = "tape-transparent-bopp.svg,tape-brown-bopp.svg,tape-fragile-printed.svg,tape-handle-with-care.svg" | split: "," -%}
+
+        {%- for title in demo_titles -%}
+          <div class="product-card">
+            <div class="product-badge-corner">
+              <span class="badge badge-warning">Demo Placeholder</span>
+            </div>
+            <div class="product-media-wrap">
+              <img src="{{ demo_svgs[forloop.index0] | asset_url }}" alt="{{ title }}" width="200" height="170" loading="lazy">
+            </div>
+            <div class="product-content">
+              <div class="product-spec-pills">
+                <span class="product-spec-pill">BOPP Film</span>
+                <span class="product-spec-pill">Admin Configurable</span>
+              </div>
+              <h3 class="product-card-title">
+                <a href="{{ routes.all_products_collection_url }}">{{ title }}</a>
+              </h3>
+              <p style="font-size:0.85rem; color:#64748B; margin-bottom:1rem;">
+                Configure real pricing and variants for this product in Shopify Admin &gt; Products.
+              </p>
+              <div class="product-pricing">
+                <span class="price-unit">[Price Set in Admin]</span>
+              </div>
+              <div style="margin-top:auto; padding-top:0.75rem;">
+                <a href="{{ routes.all_products_collection_url }}" class="btn btn-outline btn-sm btn-block">
+                  View Catalog
+                </a>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Products",
+  "settings": []
+}
+{% endschema %}

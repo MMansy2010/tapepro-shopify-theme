@@ -1,0 +1,63 @@
+{
+  "name": "Product Page",
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "spec_1": {
+          "type": "spec_item",
+          "settings": {
+            "label": "Film Carrier",
+            "value": "BOPP (Biaxially Oriented Polypropylene)"
+          }
+        },
+        "spec_2": {
+          "type": "spec_item",
+          "settings": {
+            "label": "Adhesive System",
+            "value": "Acrylic Adhesive [Configurable in Admin]"
+          }
+        },
+        "spec_3": {
+          "type": "spec_item",
+          "settings": {
+            "label": "Core Diameter",
+            "value": "Standard Commercial Core [Configurable in Admin]"
+          }
+        },
+        "spec_4": {
+          "type": "spec_item",
+          "settings": {
+            "label": "Dispenser Compatibility",
+            "value": "Manual Pistol-Grip & Automated Case Sealers"
+          }
+        }
+      },
+      "block_order": [
+        "spec_1",
+        "spec_2",
+        "spec_3",
+        "spec_4"
+      ],
+      "settings": {
+        "show_rating": true,
+        "show_volume_tiers": true
+      }
+    },
+    "trust": {
+      "type": "trust-badges",
+      "settings": {}
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Frequently Ordered Together"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "trust",
+    "related"
+  ]
+}

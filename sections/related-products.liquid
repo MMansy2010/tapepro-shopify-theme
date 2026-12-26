@@ -1,0 +1,96 @@
+{%- comment -%}
+  Related Products Section
+  Renders related products from the collection or product recommendations.
+{%- endcomment -%}
+
+{%- liquid
+  assign related_collection = collection | default: product.collections.first | default: collections['all']
+  assign related_items = related_collection.products
+-%}
+
+<section class="section-spacing" style="background-color: #F8FAFC; border-top:1px solid var(--color-border);" aria-label="Related Products">
+  <div class="container">
+    <div class="section-header text-left">
+      <div class="section-tag">{{ section.settings.badge | default: 'Complementary Supplies' }}</div>
+      <h2 class="section-title">{{ section.settings.heading | default: 'Related Packaging Tapes' }}</h2>
+      <p class="section-subtitle">
+        {{ section.settings.subtitle | default: 'Explore complementary widths, colors, or printed security tapes for your warehouse operations.' }}
+      </p>
+    </div>
+
+    <div class="products-grid">
+      {%- assign shown_count = 0 -%}
+      {%- if related_items.size > 0 -%}
+        {%- for item in related_items -%}
+          {%- unless item.id == product.id -%}
+            {% render 'product-card', product: item %}
+            {%- assign shown_count = shown_count | plus: 1 -%}
+            {%- if shown_count == 4 -%}{%- break -%}{%- endif -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endif -%}
+
+      {%- if shown_count == 0 -%}
+        <!-- Clearly labeled demo placeholders -->
+        {%- assign demo_titles = "Transparent BOPP Tape,Brown BOPP Tape,Fragile Printed Tape,Handle With Care Tape" | split: "," -%}
+        {%- assign demo_svgs = "tape-transparent-bopp.svg,tape-brown-bopp.svg,tape-fragile-printed.svg,tape-handle-with-care.svg" | split: "," -%}
+
+        {%- for title in demo_titles -%}
+          <div class="product-card">
+            <div class="product-media-wrap">
+              <img src="{{ demo_svgs[forloop.index0] | asset_url }}" alt="{{ title }}" width="200" height="170" loading="lazy">
+            </div>
+            <div class="product-content">
+              <div class="product-spec-pills">
+                <span class="product-spec-pill">BOPP</span>
+                <span class="product-spec-pill">Demo</span>
+              </div>
+              <h3 class="product-card-title">
+                <a href="{{ routes.all_products_collection_url }}">{{ title }}</a>
+              </h3>
+              <div class="product-pricing">
+                <span class="price-unit">[Configurable in Admin]</span>
+              </div>
+              <div style="margin-top:auto; padding-top:0.75rem;">
+                <a href="{{ routes.all_products_collection_url }}" class="btn btn-outline btn-sm btn-block">
+                  View Options
+                </a>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Related Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge",
+      "default": "Complementary Supplies"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Related Packaging Tapes"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Explore complementary widths, colors, or printed security tapes for your warehouse operations."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Related Products"
+    }
+  ]
+}
+{% endschema %}

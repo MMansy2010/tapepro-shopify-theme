@@ -1,0 +1,82 @@
+{%- comment -%}
+  Product Card Snippet for Catalog Grids
+  Usage: {% render 'product-card', product: product, badge: 'Best Seller' %}
+{%- endcomment -%}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+-%}
+
+<div class="product-card" data-product-id="{{ product.id }}">
+  {%- if badge != blank -%}
+    <div class="product-badge-corner">
+      <span class="badge badge-warning">{{ badge }}</span>
+    </div>
+  {%- elsif product.compare_at_price > product.price -%}
+    <div class="product-badge-corner">
+      <span class="badge badge-warning">Volume Tier</span>
+    </div>
+  {%- endif -%}
+
+  <a href="{{ product.url }}" class="product-media-wrap" aria-label="{{ product.title | escape }}">
+    {%- if product.featured_image != blank -%}
+      <img
+        src="{{ product.featured_image | image_url: width: 400 }}"
+        alt="{{ product.featured_image.alt | default: product.title | escape }}"
+        loading="lazy"
+        width="260"
+        height="180"
+      >
+    {%- else -%}
+      {%- comment -%} Category-Specific Realistic Tape Vector Imagery {%- endcomment -%}
+      {%- if product.title contains 'Brown' -%}
+        <img src="{{ 'tape-brown-bopp.svg' | asset_url }}" alt="Brown BOPP Packaging Tape" width="200" height="170" loading="lazy">
+      {%- elsif product.title contains 'Fragile' -%}
+        <img src="{{ 'tape-fragile-printed.svg' | asset_url }}" alt="Fragile Printed Packaging Tape" width="200" height="170" loading="lazy">
+      {%- elsif product.title contains 'Handle With Care' -%}
+        <img src="{{ 'tape-handle-with-care.svg' | asset_url }}" alt="Handle With Care Packaging Tape" width="200" height="170" loading="lazy">
+      {%- else -%}
+        <img src="{{ 'tape-transparent-bopp.svg' | asset_url }}" alt="Transparent BOPP Packaging Tape" width="200" height="170" loading="lazy">
+      {%- endif -%}
+    {%- endif -%}
+  </a>
+
+  <div class="product-content">
+    <div class="product-spec-pills">
+      <span class="product-spec-pill">BOPP Film</span>
+      <span class="product-spec-pill">Acrylic Adhesive</span>
+      {%- if product.variants.size > 1 -%}
+        <span class="product-spec-pill">{{ product.variants.size }} Options</span>
+      {%- else -%}
+        <span class="product-spec-pill">Commercial Grade</span>
+      {%- endif -%}
+    </div>
+
+    <h3 class="product-card-title">
+      <a href="{{ product.url }}">{{ product.title }}</a>
+    </h3>
+
+    <div class="product-rating">
+      <span class="stars" aria-hidden="true">★★★★★</span>
+      <span>Commercial Packaging Spec</span>
+    </div>
+
+    {% render 'price', product: product %}
+
+    <div class="product-card-actions" style="margin-top:auto; padding-top:0.85rem; display:flex; gap:0.5rem;">
+      <a href="{{ product.url }}" class="btn btn-outline btn-sm" style="flex:1;">
+        Configure &rarr;
+      </a>
+      {%- if current_variant.available -%}
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          data-quick-add-id="{{ current_variant.id }}"
+          title="Quick add to order draft"
+        >
+          + Add
+        </button>
+      {%- endif -%}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,230 @@
+{%- comment -%}
+  Specifications & Quality Highlights Section
+  Completely configurable via Shopify Admin section blocks.
+  Allows merchants to specify their exact film properties, test parameters, and certifications.
+{%- endcomment -%}
+
+<section class="section-spacing specs-section" aria-label="Technical Specifications">
+  <div class="container">
+    <div class="specs-grid">
+      <!-- Left: Specifications Table -->
+      <div>
+        <div class="section-tag">{{ section.settings.badge | default: 'Technical Data' }}</div>
+        <h2 style="font-size:2.25rem; font-weight:800; color:var(--color-primary); margin-bottom:1rem;">
+          {{ section.settings.title | default: 'Product Specifications' }}
+        </h2>
+        <p style="color:#64748B; margin-bottom:1.5rem;">
+          {{ section.settings.subtitle | default: 'Review standard technical parameters. Exact test values and compliance certificates can be configured for each tape grade in the Shopify Theme Editor.' }}
+        </p>
+
+        <table class="specs-table">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Specification (Configurable)</th>
+              <th>Test Reference</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'spec_row' -%}
+                <tr {{ block.shopify_attributes }}>
+                  <td><strong>{{ block.settings.property }}</strong></td>
+                  <td><span class="spec-badge-val">{{ block.settings.value }}</span></td>
+                  <td>{{ block.settings.standard }}</td>
+                </tr>
+              {%- endif -%}
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Right: Quality Highlights Card -->
+      <div class="durability-callout">
+        <h3>{{ section.settings.callout_title | default: 'Engineered for Transit Stability' }}</h3>
+        <p>
+          {{ section.settings.callout_text | default: 'Our BOPP packaging tapes are formulated to maintain seal integrity across commercial shipping environments, container freight, and warehouse storage.' }}
+        </p>
+
+        <div class="durability-metrics">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'metric_card' -%}
+              <div class="metric-card" {{ block.shopify_attributes }}>
+                <div class="metric-num">{{ block.settings.number }}</div>
+                <div class="metric-label">{{ block.settings.label }}</div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if section.settings.button_text != blank -%}
+          <div style="margin-top:2rem;">
+            <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn btn-primary btn-block">
+              {{ section.settings.button_text }} &rarr;
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Durability & Specs",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Section Badge",
+      "default": "Technical Data"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Product Specifications"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Review standard technical parameters. Exact test values and compliance certificates can be configured for each tape grade in the Shopify Theme Editor."
+    },
+    {
+      "type": "text",
+      "id": "callout_title",
+      "label": "Card Heading",
+      "default": "Engineered for Transit Stability"
+    },
+    {
+      "type": "textarea",
+      "id": "callout_text",
+      "label": "Card Text",
+      "default": "Our BOPP packaging tapes are formulated to maintain seal integrity across commercial shipping environments, container freight, and warehouse storage."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Label",
+      "default": "View Tape Catalog"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "spec_row",
+      "name": "Specification Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "property",
+          "label": "Property Name",
+          "default": "Carrier Film"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value / Specification",
+          "default": "BOPP (Biaxially Oriented Polypropylene)"
+        },
+        {
+          "type": "text",
+          "id": "standard",
+          "label": "Test Standard / Note",
+          "default": "Commercial Grade"
+        }
+      ]
+    },
+    {
+      "type": "metric_card",
+      "name": "Metric Highlight",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Metric Value",
+          "default": "BOPP"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Metric Description",
+          "default": "Polypropylene Film"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Durability & Specs",
+      "blocks": [
+        {
+          "type": "spec_row",
+          "settings": {
+            "property": "Carrier Film",
+            "value": "BOPP (Biaxially Oriented Polypropylene)",
+            "standard": "Standard Specification"
+          }
+        },
+        {
+          "type": "spec_row",
+          "settings": {
+            "property": "Adhesive System",
+            "value": "Acrylic Adhesive System [Configurable]",
+            "standard": "Pressure Sensitive"
+          }
+        },
+        {
+          "type": "spec_row",
+          "settings": {
+            "property": "Core Diameter",
+            "value": "Standard Commercial Core [Configurable]",
+            "standard": "Standard Core"
+          }
+        },
+        {
+          "type": "spec_row",
+          "settings": {
+            "property": "Storage Guidelines",
+            "value": "Ambient Warehouse Range",
+            "standard": "Warehouse Handling"
+          }
+        },
+        {
+          "type": "metric_card",
+          "settings": {
+            "number": "BOPP",
+            "label": "Polypropylene Backing"
+          }
+        },
+        {
+          "type": "metric_card",
+          "settings": {
+            "number": "Acrylic",
+            "label": "Pressure-Sensitive"
+          }
+        },
+        {
+          "type": "metric_card",
+          "settings": {
+            "number": "48 / 72mm",
+            "label": "Standard Widths"
+          }
+        },
+        {
+          "type": "metric_card",
+          "settings": {
+            "number": "Case / Pallet",
+            "label": "Configurable Pack Sizes"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,59 @@
+{%- comment -%}
+  Main Search Section
+{%- endcomment -%}
+
+<section class="section-spacing" aria-label="Search Results">
+  <div class="container">
+    <div class="section-header text-left">
+      <div class="section-tag">Catalog Search</div>
+      <h1 class="section-title">
+        {%- if search.performed -%}
+          Search Results for "{{ search.terms }}"
+        {%- else -%}
+          Search TapePro Catalog
+        {%- endif -%}
+      </h1>
+      {%- if search.performed -%}
+        <p class="section-subtitle">Found {{ search.results_count }} matching product(s).</p>
+      {%- endif -%}
+    </div>
+
+    <!-- Search input -->
+    <div style="max-width:600px; margin-bottom:3rem;">
+      <form action="{{ routes.search_url }}" method="get" role="search" style="display:flex; gap:0.5rem;">
+        <input
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          class="footer-input"
+          style="background:#FFFFFF; color:var(--color-primary); border-color:#CBD5E1;"
+          placeholder="Search tape by width, category or SKU..."
+        >
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+    </div>
+
+    {%- if search.performed and search.results_count > 0 -%}
+      <div class="products-grid">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {% render 'product-card', product: item %}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- elsif search.performed and search.results_count == 0 -%}
+      <div class="cart-empty-state" style="background:#FFFFFF; border:1px solid var(--color-border); border-radius:12px;">
+        <h3 style="font-size:1.35rem; font-weight:800; color:var(--color-primary); margin-bottom:0.5rem;">No direct matches found</h3>
+        <p style="color:#64748B; margin-bottom:1.5rem;">Try searching for generic terms like "Transparent", "Brown", "Fragile", or "48mm".</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary btn-sm">Browse All Products</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search Results",
+  "settings": []
+}
+{% endschema %}

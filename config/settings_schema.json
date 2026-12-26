@@ -1,0 +1,224 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "TapePro",
+    "theme_version": "1.0.0",
+    "theme_author": "TapePro Theme Studio",
+    "theme_documentation_url": "https://github.com/tapepro/theme-docs",
+    "theme_support_url": "https://tapepro.com/support"
+  },
+  {
+    "name": "Colors & Industrial Branding",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary Navy Blue",
+        "default": "#0B192C",
+        "info": "Main brand header, dark accents, and primary contrast elements"
+      },
+      {
+        "type": "color",
+        "id": "color_primary_light",
+        "label": "Secondary Blue / Surface Navy",
+        "default": "#1E3E62",
+        "info": "Hover states and secondary dark containers"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Industrial Yellow Accent",
+        "default": "#F59E0B",
+        "info": "Action buttons, badges, highlights and safety tape motifs"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_hover",
+        "label": "Accent Yellow Hover",
+        "default": "#D97706"
+      },
+      {
+        "type": "color",
+        "id": "color_bg_light",
+        "label": "Page Background Light",
+        "default": "#F8FAFC"
+      },
+      {
+        "type": "color",
+        "id": "color_card_bg",
+        "label": "Card Surface Background",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_text_primary",
+        "label": "Primary Text",
+        "default": "#0F172A"
+      },
+      {
+        "type": "color",
+        "id": "color_text_muted",
+        "label": "Muted Text",
+        "default": "#64748B"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Border Line Color",
+        "default": "#E2E8F0"
+      },
+      {
+        "type": "color",
+        "id": "color_success",
+        "label": "Success / In-stock Green",
+        "default": "#10B981"
+      }
+    ]
+  },
+  {
+    "name": "Typography & Sizing",
+    "settings": [
+      {
+        "type": "select",
+        "id": "font_heading_family",
+        "label": "Heading Font System",
+        "options": [
+          { "value": "'Plus Jakarta Sans', sans-serif", "label": "Plus Jakarta Sans (Modern Industrial)" },
+          { "value": "'Inter', -apple-system, sans-serif", "label": "Inter (Clean Technical)" },
+          { "value": "'Oswald', sans-serif", "label": "Oswald (Bold Heavy Industrial)" }
+        ],
+        "default": "'Plus Jakarta Sans', sans-serif"
+      },
+      {
+        "type": "select",
+        "id": "font_body_family",
+        "label": "Body Font System",
+        "options": [
+          { "value": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif", "label": "Inter (Default)" },
+          { "value": "'Plus Jakarta Sans', sans-serif", "label": "Plus Jakarta Sans" },
+          { "value": "system-ui, sans-serif", "label": "System Standard" }
+        ],
+        "default": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+      },
+      {
+        "type": "range",
+        "id": "page_max_width",
+        "min": 1100,
+        "max": 1440,
+        "step": 20,
+        "unit": "px",
+        "label": "Container Max Width",
+        "default": 1320
+      }
+    ]
+  },
+  {
+    "name": "Shopping Cart & Checkout",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart Experience",
+        "options": [
+          { "value": "drawer", "label": "Slide-out Ajax Drawer (Recommended)" },
+          { "value": "page", "label": "Standalone Cart Page" }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_free_shipping_bar",
+        "label": "Enable Free Shipping Bar in Drawer",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free Shipping Threshold ($)",
+        "default": 99,
+        "info": "Order subtotal in dollars needed to qualify for free freight shipping"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_cart_notes",
+        "label": "Enable Special Shipping/Delivery Instructions Note",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Brand Identity & Badges",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "brand_logo",
+        "label": "Custom Brand Logo"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 100,
+        "max": 280,
+        "step": 10,
+        "unit": "px",
+        "label": "Desktop Logo Width",
+        "default": 160
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      },
+      {
+        "type": "text",
+        "id": "brand_tagline",
+        "label": "Brand Tagline",
+        "default": "Stick Stronger. Ship Safer."
+      },
+      {
+        "type": "text",
+        "id": "support_phone",
+        "label": "Support Hotline",
+        "info": "Leave blank to omit, or enter merchant contact phone"
+      },
+      {
+        "type": "text",
+        "id": "support_email",
+        "label": "Sales & Support Email",
+        "info": "Leave blank to omit, or enter merchant contact email"
+      }
+    ]
+  },
+  {
+    "name": "Social Media Links",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_linkedin_link",
+        "label": "LinkedIn Profile / Company URL",
+        "default": "https://linkedin.com/company/tapepro"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter_link",
+        "label": "Twitter / X URL",
+        "default": "https://x.com/tapepro"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube_link",
+        "label": "YouTube Channel URL"
+      }
+    ]
+  }
+]

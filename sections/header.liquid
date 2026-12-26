@@ -1,0 +1,150 @@
+{%- comment -%}
+  Site Header Section
+{%- endcomment -%}
+<header class="site-header" role="banner">
+  <div class="container">
+    <div class="header-wrapper">
+      <!-- Mobile menu trigger -->
+      <button type="button" class="mobile-menu-toggle header-action-btn" id="MobileMenuToggle" aria-label="Open mobile navigation">
+        {% render 'icon', name: 'menu' %}
+      </button>
+
+      <!-- Logo -->
+      <div class="header-logo">
+        <a href="{{ routes.root_url }}" class="logo-link">
+          {%- if settings.brand_logo != blank -%}
+            <img
+              src="{{ settings.brand_logo | image_url: width: 320 }}"
+              alt="{{ shop.name | escape }}"
+              width="{{ settings.logo_width | default: 160 }}"
+              height="40"
+              loading="eager"
+            >
+          {%- else -%}
+            <div class="logo-text">
+              TAPE<span>PRO</span>
+              <span class="logo-badge">INDUSTRIAL</span>
+            </div>
+          {%- endif -%}
+        </a>
+      </div>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="header-nav" role="navigation" aria-label="Main Navigation">
+        {%- if section.settings.menu != blank -%}
+          {%- for link in linklists[section.settings.menu].links -%}
+            <a href="{{ link.url }}" class="nav-link {% if link.active %}active{% endif %}">
+              {{ link.title }}
+            </a>
+          {%- endfor -%}
+        {%- else -%}
+          <!-- Default high-converting industrial tape navigation -->
+          {%- liquid
+            assign nav_trans_url = collections['transparent-bopp'].url | default: all_products['transparent-bopp-packaging-tape'].url
+            if nav_trans_url == blank
+              assign nav_trans_url = routes.all_products_collection_url
+            endif
+
+            assign nav_brown_url = collections['brown-bopp'].url | default: all_products['brown-bopp-packaging-tape'].url
+            if nav_brown_url == blank
+              assign nav_brown_url = routes.all_products_collection_url
+            endif
+
+            assign nav_printed_url = collections['printed-tapes'].url
+            if nav_printed_url == blank
+              assign nav_printed_url = routes.all_products_collection_url
+            endif
+          -%}
+          <a href="{{ routes.root_url }}" class="nav-link active">Home</a>
+          <a href="{{ routes.all_products_collection_url }}" class="nav-link">All BOPP Tapes</a>
+          <a href="{{ nav_trans_url }}" class="nav-link">Transparent</a>
+          <a href="{{ nav_brown_url }}" class="nav-link">Brown Packing</a>
+          <a href="{{ nav_printed_url }}" class="nav-link">Security &amp; Fragile</a>
+          <a href="{{ routes.all_products_collection_url }}" class="nav-link">Catalog Overview</a>
+        {%- endif -%}
+      </nav>
+
+      <!-- Header Action Icons (Search, Account, Cart Drawer trigger) -->
+      <div class="header-actions">
+        <!-- Search Trigger -->
+        <button
+          type="button"
+          class="header-action-btn"
+          data-search-modal-trigger
+          aria-label="{{ 'general.search' | t }}"
+          title="{{ 'general.search' | t }}"
+        >
+          {% render 'icon', name: 'search' %}
+        </button>
+
+        <!-- Cart Trigger -->
+        <button
+          type="button"
+          class="header-action-btn"
+          data-cart-drawer-trigger
+          aria-label="{{ 'header.cart' | t }}"
+          title="{{ 'header.cart' | t }}"
+        >
+          {% render 'icon', name: 'cart' %}
+          <span class="cart-count-badge" style="{% if cart.item_count == 0 %}display:none;{% endif %}">
+            {{ cart.item_count }}
+          </span>
+        </button>
+
+        <!-- Pallet Quote CTA button for desktop -->
+        <a href="/pages/wholesale-quote" class="btn btn-primary btn-sm" style="display:none; @media(min-width:1100px){ display:inline-flex; }">
+          Bulk Quote
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="MobileNavDrawer" class="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Navigation Menu">
+    <div class="mobile-nav-overlay" id="MobileNavOverlay"></div>
+    <div class="mobile-nav-inner">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; padding-bottom:1rem; border-bottom:1px solid #E2E8F0;">
+        <div class="logo-text">TAPE<span>PRO</span></div>
+        <button type="button" class="drawer-close-btn" id="MobileNavClose" aria-label="Close menu">
+          {% render 'icon', name: 'close' %}
+        </button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:1.25rem; font-size:1.15rem; font-weight:700;">
+        <a href="{{ routes.root_url }}" style="color:var(--color-primary);">Home</a>
+        <a href="{{ routes.all_products_collection_url }}" style="color:var(--color-primary);">All BOPP Tapes</a>
+        <a href="{{ nav_trans_url }}" style="color:var(--color-primary);">Transparent BOPP Tape</a>
+        <a href="{{ nav_brown_url }}" style="color:var(--color-primary);">Brown Carton Tape</a>
+        <a href="{{ nav_printed_url }}" style="color:var(--color-primary);">Fragile &amp; Handle With Care</a>
+        <a href="{{ routes.all_products_collection_url }}" style="color:var(--color-accent-hover);">Browse Full Catalog</a>
+      </div>
+      {%- if settings.support_phone != blank -%}
+        <div style="margin-top:2.5rem; border-top:1px solid #E2E8F0; padding-top:1.5rem;">
+          <p style="font-size:0.85rem; color:#64748B; margin-bottom:0.5rem;">Direct Sales Hotline:</p>
+          <a href="tel:{{ settings.support_phone | replace: ' ', '' | replace: '(', '' | replace: ')', '' | replace: '-', '' }}" style="font-size:1.1rem; font-weight:800; color:var(--color-primary);">
+            {{ settings.support_phone }}
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_header",
+      "label": "Enable Sticky Header",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

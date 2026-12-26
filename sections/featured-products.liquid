@@ -1,0 +1,116 @@
+{%- comment -%}
+  Featured Products Section
+  Renders live products from the selected collection or all products.
+  Displays clearly labeled onboarding placeholders if no products exist yet.
+{%- endcomment -%}
+
+{%- liquid
+  assign target_collection = section.settings.collection | default: collections['all']
+  assign products_to_display = target_collection.products
+-%}
+
+<section class="section-spacing" aria-label="Featured Products">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">{{ section.settings.badge | default: 'Packaging Catalog' }}</div>
+      <h2 class="section-title">{{ section.settings.title | default: 'Featured Packaging Tapes' }}</h2>
+      <p class="section-subtitle">
+        {{ section.settings.subtitle | default: 'Explore our industrial BOPP packaging tapes. Configurable in standard widths, lengths, and pack quantities.' }}
+      </p>
+    </div>
+
+    <div class="products-grid">
+      {%- if products_to_display.size > 0 -%}
+        {%- for product in products_to_display limit: section.settings.products_to_show -%}
+          {% render 'product-card', product: product %}
+        {%- endfor -%}
+      {%- else -%}
+        <!-- Clearly Labeled Demo Placeholders when no products are created yet -->
+        {%- assign demo_titles = "Transparent BOPP Tape,Brown BOPP Tape,Fragile Printed Tape,Handle With Care Tape" | split: "," -%}
+        {%- assign demo_svgs = "tape-transparent-bopp.svg,tape-brown-bopp.svg,tape-fragile-printed.svg,tape-handle-with-care.svg" | split: "," -%}
+
+        {%- for title in demo_titles -%}
+          <div class="product-card">
+            <div class="product-badge-corner">
+              <span class="badge badge-warning">Demo Placeholder</span>
+            </div>
+            <div class="product-media-wrap">
+              <img src="{{ demo_svgs[forloop.index0] | asset_url }}" alt="{{ title }}" width="200" height="170" loading="lazy">
+            </div>
+            <div class="product-content">
+              <div class="product-spec-pills">
+                <span class="product-spec-pill">BOPP Film</span>
+                <span class="product-spec-pill">Admin Configurable</span>
+              </div>
+              <h3 class="product-card-title">
+                <a href="{{ routes.all_products_collection_url }}">{{ title }}</a>
+              </h3>
+              <p style="font-size:0.85rem; color:#64748B; margin-bottom:1rem;">
+                Add this product in Shopify Admin &gt; Products to set your live pricing and specifications.
+              </p>
+              <div class="product-pricing">
+                <span class="price-unit">[Price Set in Admin]</span>
+              </div>
+              <div style="margin-top:auto; padding-top:0.75rem;">
+                <a href="{{ routes.all_products_collection_url }}" class="btn btn-outline btn-sm btn-block">
+                  View Catalog
+                </a>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    <div style="text-align:center; margin-top:3rem;">
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn-secondary btn-lg">
+        {{ 'sections.featured_products.view_all' | t }} &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge",
+      "default": "Packaging Catalog"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Featured Packaging Tapes"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Explore our industrial BOPP packaging tapes. Configurable in standard widths, lengths, and pack quantities."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 4,
+      "max": 12,
+      "step": 4,
+      "default": 4,
+      "label": "Products to show"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Products"
+    }
+  ]
+}
+{% endschema %}

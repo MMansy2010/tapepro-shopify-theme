@@ -1,0 +1,27 @@
+{
+  "current": {
+    "color_primary": "#0B192C",
+    "color_primary_light": "#1E3E62",
+    "color_accent": "#F59E0B",
+    "color_accent_hover": "#D97706",
+    "color_bg_light": "#F8FAFC",
+    "color_card_bg": "#FFFFFF",
+    "color_text_primary": "#0F172A",
+    "color_text_muted": "#64748B",
+    "color_border": "#E2E8F0",
+    "color_success": "#10B981",
+    "font_heading_family": "'Plus Jakarta Sans', sans-serif",
+    "font_body_family": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+    "page_max_width": 1320,
+    "cart_type": "drawer",
+    "enable_free_shipping_bar": true,
+    "free_shipping_threshold": 99,
+    "show_cart_notes": true,
+    "logo_width": 160,
+    "brand_tagline": "Stick Stronger. Ship Safer.",
+    "support_phone": "",
+    "support_email": "",
+    "social_linkedin_link": "https://linkedin.com/company/tapepro",
+    "social_twitter_link": "https://x.com/tapepro"
+  }
+}

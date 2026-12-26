@@ -1,0 +1,28 @@
+<svg width="240" height="56" viewBox="0 0 240 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="logoTapeGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Industrial Tape Roll Icon -->
+  <g transform="translate(4, 6)">
+    <!-- Outer rim -->
+    <circle cx="22" cy="22" r="20" stroke="#0B192C" stroke-width="4" fill="#FFFFFF"/>
+    <!-- Film layers -->
+    <circle cx="22" cy="22" r="16" stroke="url(#logoTapeGrad)" stroke-width="3" fill="#F8FAFC"/>
+    <!-- Inner cardboard core -->
+    <circle cx="22" cy="22" r="11" fill="#D97706" stroke="#92400E" stroke-width="1.5"/>
+    <!-- Center spindle hole -->
+    <circle cx="22" cy="22" r="6" fill="#0B192C"/>
+    <!-- Tape pull flap -->
+    <path d="M38 12 L46 6 L44 18 Z" fill="#F59E0B"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="60" y="34" font-family="'Plus Jakarta Sans', -apple-system, sans-serif" font-weight="900" font-size="26" fill="#0B192C" letter-spacing="-0.5">TAPE<tspan fill="#F59E0B">PRO</tspan></text>
+  
+  <!-- Subtitle Tagline -->
+  <text x="61" y="46" font-family="'Inter', sans-serif" font-weight="700" font-size="7.5" fill="#64748B" letter-spacing="1.5">STICK STRONGER. SHIP SAFER.</text>
+</svg>

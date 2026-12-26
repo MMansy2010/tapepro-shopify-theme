@@ -1,0 +1,401 @@
+{%- comment -%}
+  Main Product Section
+  Shopify Online Store 2.0 Product Detail Template
+  Fully dynamic: handles real Shopify products, variants, images, and prices.
+  Specifications and volume tiers are fully configurable through Shopify Admin.
+{%- endcomment -%}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign featured_image = current_variant.featured_image | default: product.featured_image
+-%}
+
+<section class="product-template" data-section-id="{{ section.id }}" data-section-type="product" aria-label="Product Details">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav class="product-breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      <span>/</span>
+      <a href="{{ routes.all_products_collection_url }}">{{ collection.title | default: 'Packaging Tapes' }}</a>
+      <span>/</span>
+      <span style="color:var(--color-primary); font-weight:600;">{{ product.title | default: 'Packaging Tape' }}</span>
+    </nav>
+
+    <div class="product-main-grid">
+      <!-- Left Column: Product Gallery -->
+      <div class="product-gallery">
+        <div class="gallery-main" id="GalleryMainWrapper">
+          {%- if product.images.size > 0 -%}
+            <img
+              id="GalleryMainImage"
+              src="{{ featured_image | image_url: width: 800 }}"
+              alt="{{ featured_image.alt | default: product.title | escape }}"
+              width="500"
+              height="400"
+              loading="eager"
+            >
+          {%- else -%}
+            <!-- Category-Aware Vector Illustration Fallback -->
+            {%- if product.title contains 'Brown' -%}
+              <img id="GalleryMainImage" src="{{ 'tape-brown-bopp.svg' | asset_url }}" alt="Brown BOPP Packaging Tape" width="400" height="340">
+            {%- elsif product.title contains 'Fragile' -%}
+              <img id="GalleryMainImage" src="{{ 'tape-fragile-printed.svg' | asset_url }}" alt="Fragile Printed Packaging Tape" width="400" height="340">
+            {%- elsif product.title contains 'Handle With Care' -%}
+              <img id="GalleryMainImage" src="{{ 'tape-handle-with-care.svg' | asset_url }}" alt="Handle With Care Packaging Tape" width="400" height="340">
+            {%- else -%}
+              <img id="GalleryMainImage" src="{{ 'tape-transparent-bopp.svg' | asset_url }}" alt="Transparent BOPP Packaging Tape" width="400" height="340">
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+
+        <!-- Thumbnails row -->
+        <div class="gallery-thumbs">
+          {%- if product.images.size > 1 -%}
+            {%- for image in product.images -%}
+              <button
+                type="button"
+                class="gallery-thumb-btn {% if forloop.first %}active{% endif %}"
+                data-gallery-thumb
+                data-full-src="{{ image | image_url: width: 800 }}"
+              >
+                <img src="{{ image | image_url: width: 120 }}" alt="{{ image.alt | default: product.title | escape }}" width="76" height="76" loading="lazy">
+              </button>
+            {%- endfor -%}
+          {%- elsif product.images.size == 0 -%}
+            <!-- Category Angle Placeholders -->
+            <button type="button" class="gallery-thumb-btn active" data-gallery-thumb data-full-src="{{ 'tape-transparent-bopp.svg' | asset_url }}">
+              <img src="{{ 'tape-transparent-bopp.svg' | asset_url }}" alt="Clear" width="76" height="76">
+            </button>
+            <button type="button" class="gallery-thumb-btn" data-gallery-thumb data-full-src="{{ 'tape-brown-bopp.svg' | asset_url }}">
+              <img src="{{ 'tape-brown-bopp.svg' | asset_url }}" alt="Brown" width="76" height="76">
+            </button>
+            <button type="button" class="gallery-thumb-btn" data-gallery-thumb data-full-src="{{ 'tape-fragile-printed.svg' | asset_url }}">
+              <img src="{{ 'tape-fragile-printed.svg' | asset_url }}" alt="Fragile" width="76" height="76">
+            </button>
+            <button type="button" class="gallery-thumb-btn" data-gallery-thumb data-full-src="{{ 'tape-handle-with-care.svg' | asset_url }}">
+              <img src="{{ 'tape-handle-with-care.svg' | asset_url }}" alt="Caution" width="76" height="76">
+            </button>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Right Column: Product Info, Options & Buy Engine -->
+      <div class="product-info-wrap">
+        <div class="product-brand-tag">
+          {{ product.vendor | default: shop.name }}
+        </div>
+
+        <h1 class="product-title-single">
+          {{ product.title | default: 'BOPP Packaging Tape' }}
+        </h1>
+
+        <div class="product-meta-row">
+          {%- if current_variant.sku != blank -%}
+            <span class="sku-badge">SKU: <strong id="ProductSkuDisplay">{{ current_variant.sku }}</strong></span>
+          {%- endif -%}
+          
+          <span class="stock-status-pill">
+            <span class="stock-dot"></span>
+            {%- if current_variant.available -%}
+              {{ 'products.product.in_stock' | t }}
+            {%- else -%}
+              {{ 'products.product.sold_out' | t }}
+            {%- endif -%}
+          </span>
+
+          {%- if section.settings.show_rating -%}
+            <span style="font-size:0.85rem; color:#64748B;">
+              <span style="color:#F59E0B;">★★★★★</span> (Commercial Grade)
+            </span>
+          {%- endif -%}
+        </div>
+
+        <!-- Price Display -->
+        <div class="product-price-block">
+          <div class="product-price-large">
+            <span id="ProductPriceDisplay">{{ current_variant.price | money }}</span>
+            <span id="ProductComparePriceDisplay" class="product-price-compare" style="{% unless current_variant.compare_at_price > current_variant.price %}display:none;{% endunless %}">
+              {{ current_variant.compare_at_price | money }}
+            </span>
+          </div>
+          {%- if section.settings.price_note != blank -%}
+            <div class="product-price-unit-desc">
+              {{ section.settings.price_note }}
+            </div>
+          {%- endif -%}
+        </div>
+
+        <!-- Configurable Volume Tier Pricing Schedule -->
+        {%- if section.settings.show_volume_tiers -%}
+          <div class="bulk-tiers-card">
+            <div class="bulk-tiers-title">
+              <span>{{ section.settings.tier_heading | default: 'Volume Tier Pricing' }}</span>
+              <span class="savings-tag">Wholesale Savings</span>
+            </div>
+            <table class="bulk-tiers-table">
+              <thead>
+                <tr>
+                  <th>Order Quantity</th>
+                  <th>Discount Tier</th>
+                  <th>Estimated Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="active-tier">
+                  <td>{{ section.settings.tier_1_qty | default: '1 – 5 Cases' }}</td>
+                  <td>Standard</td>
+                  <td>{{ current_variant.price | money }}</td>
+                </tr>
+                <tr>
+                  <td>{{ section.settings.tier_2_qty | default: '6 – 20 Cases' }}</td>
+                  <td><span class="savings-tag">{{ section.settings.tier_2_discount | default: '10%' }} OFF</span></td>
+                  <td>Tier 2 Pricing</td>
+                </tr>
+                <tr>
+                  <td>{{ section.settings.tier_3_qty | default: '21+ Cases (Pallet)' }}</td>
+                  <td><span class="savings-tag">{{ section.settings.tier_3_discount | default: '20%' }} OFF</span></td>
+                  <td>Tier 3 Pricing</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        {%- endif -%}
+
+        <!-- Dynamic Product Form (Standard Shopify Liquid form) -->
+        {% form 'product', product, id: 'ProductForm', data-product-form: '' %}
+          <input type="hidden" name="id" id="ProductSelectedVariantId" value="{{ current_variant.id }}">
+
+          <!-- Real Shopify Variant Options -->
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <div class="product-options-group">
+                <div class="option-header">
+                  <span class="option-label">{{ option.name }}</span>
+                  <span class="option-selected-val" data-option-selected-label="{{ forloop.index0 }}">
+                    {{ option.selected_value }}
+                  </span>
+                </div>
+                <div class="option-pills">
+                  {%- for value in option.values -%}
+                    <label class="option-pill-label">
+                      <input
+                        type="radio"
+                        name="options[{{ option.name }}]"
+                        value="{{ value | escape }}"
+                        class="option-pill-input"
+                        data-option-index="{{ forloop.parentloop.index0 }}"
+                        {% if option.selected_value == value %}checked="checked"{% endif %}
+                      >
+                      <span class="option-pill-text">{{ value }}</span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          <!-- Quantity Stepper & Add to Cart Action -->
+          <div class="product-actions-row">
+            <div class="qty-stepper" data-qty-stepper>
+              <button type="button" class="qty-btn" data-qty-minus aria-label="Decrease quantity">-</button>
+              <input type="number" name="quantity" class="qty-input" value="1" min="1" max="999" aria-label="Order Quantity">
+              <button type="button" class="qty-btn" data-qty-plus aria-label="Increase quantity">+</button>
+            </div>
+
+            <button
+              type="submit"
+              name="add"
+              id="AddToCartBtn"
+              class="btn btn-primary btn-add-to-cart"
+              {% unless current_variant.available %}disabled{% endunless %}
+            >
+              <span id="AddToCartText">
+                {%- if current_variant.available -%}
+                  {{ 'products.product.add_to_cart' | t }}
+                {%- else -%}
+                  {{ 'products.product.sold_out' | t }}
+                {%- endif -%}
+              </span>
+            </button>
+          </div>
+        {% endform %}
+
+        <!-- Product Description -->
+        {%- if product.description != blank -%}
+          <div style="margin-top:1.5rem; line-height:1.7; color:#334155;">
+            {{ product.description }}
+          </div>
+        {%- endif -%}
+
+        <!-- Product Accordions: Technical Specs, Application Guide, Freight Shipping -->
+        <div class="product-accordions">
+          <!-- Accordion 1: Technical Specifications -->
+          <div class="accordion-item active">
+            <button type="button" class="accordion-trigger">
+              <span>{{ 'products.product.specifications' | t }}</span>
+              {% render 'icon', name: 'chevron-down' %}
+            </button>
+            <div class="accordion-content">
+              <table style="width:100%; font-size:0.875rem; border-collapse:collapse;">
+                {%- assign has_spec_blocks = false -%}
+                {%- for block in section.blocks -%}
+                  {%- if block.type == 'spec_item' -%}
+                    {%- assign has_spec_blocks = true -%}
+                    <tr style="border-bottom:1px solid #E2E8F0;" {{ block.shopify_attributes }}>
+                      <td style="padding:0.5rem 0; font-weight:600; color:#0B192C;">{{ block.settings.label }}:</td>
+                      <td style="padding:0.5rem 0; color:#475569;">{{ block.settings.value }}</td>
+                    </tr>
+                  {%- endif -%}
+                {%- endfor -%}
+
+                {%- unless has_spec_blocks -%}
+                  <tr style="border-bottom:1px solid #E2E8F0;">
+                    <td style="padding:0.5rem 0; font-weight:600; color:#0B192C;">Film Carrier:</td>
+                    <td style="padding:0.5rem 0; color:#475569;">BOPP (Biaxially Oriented Polypropylene)</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid #E2E8F0;">
+                    <td style="padding:0.5rem 0; font-weight:600; color:#0B192C;">Adhesive Type:</td>
+                    <td style="padding:0.5rem 0; color:#475569;">Acrylic Adhesive [Configurable in Shopify Admin]</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid #E2E8F0;">
+                    <td style="padding:0.5rem 0; font-weight:600; color:#0B192C;">Core Diameter:</td>
+                    <td style="padding:0.5rem 0; color:#475569;">Commercial Core [Configurable in Shopify Admin]</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:0.5rem 0; font-weight:600; color:#0B192C;">Custom Specifications:</td>
+                    <td style="padding:0.5rem 0; color:#475569;">Configurable via Product Blocks in Shopify Admin</td>
+                  </tr>
+                {%- endunless -%}
+              </table>
+            </div>
+          </div>
+
+          <!-- Accordion 2: Application Guidelines -->
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger">
+              <span>Application &amp; Dispenser Guidelines</span>
+              {% render 'icon', name: 'chevron-down' %}
+            </button>
+            <div class="accordion-content">
+              <p style="margin-bottom:0.75rem;">
+                Compatible with standard manual pistol-grip tape dispensers and automated case sealers.
+              </p>
+              <ul style="padding-left:1.25rem; font-size:0.875rem;">
+                <li>Ensure corrugated surfaces are dry and clean before application.</li>
+                <li>Apply uniform pressure along the tape strip for optimal initial adhesion.</li>
+                <li>Store rolls in a clean, temperate environment away from direct UV radiation.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Accordion 3: Freight & Pallet Shipping -->
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger">
+              <span>{{ 'products.product.shipping_returns' | t }}</span>
+              {% render 'icon', name: 'chevron-down' %}
+            </button>
+            <div class="accordion-content">
+              <p style="margin-bottom:0.5rem;">
+                Orders ship via commercial freight and parcel carriers according to order volume.
+              </p>
+              <p style="font-size:0.875rem;">
+                Pallet deliveries are coordinated with lift-gate service upon request. Contact our sales team for custom freight scheduling.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real Shopify Variants JSON for Vanilla JS Variant Engine -->
+  <script id="ProductVariantsJson" type="application/json">
+    {{ product.variants | json }}
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Product Information",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show Rating Badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "price_note",
+      "label": "Price Footnote",
+      "default": "Commercial case pricing. Applicable freight and taxes calculated at checkout."
+    },
+    {
+      "type": "header",
+      "content": "Volume Pricing Schedule"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_volume_tiers",
+      "label": "Show Volume Pricing Table",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "tier_heading",
+      "label": "Volume Table Heading",
+      "default": "Volume Tier Pricing"
+    },
+    {
+      "type": "text",
+      "id": "tier_1_qty",
+      "label": "Tier 1 Quantity Range",
+      "default": "1 – 5 Cases"
+    },
+    {
+      "type": "text",
+      "id": "tier_2_qty",
+      "label": "Tier 2 Quantity Range",
+      "default": "6 – 20 Cases"
+    },
+    {
+      "type": "text",
+      "id": "tier_2_discount",
+      "label": "Tier 2 Discount Percentage",
+      "default": "10%"
+    },
+    {
+      "type": "text",
+      "id": "tier_3_qty",
+      "label": "Tier 3 Quantity Range",
+      "default": "21+ Cases (Pallet)"
+    },
+    {
+      "type": "text",
+      "id": "tier_3_discount",
+      "label": "Tier 3 Discount Percentage",
+      "default": "20%"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "spec_item",
+      "name": "Specification Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Specification Label",
+          "default": "Film Backing"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Specification Value",
+          "default": "BOPP Film"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

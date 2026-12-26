@@ -1,0 +1,32 @@
+<div id="SearchModal" class="search-modal-overlay" role="dialog" aria-modal="true" aria-label="Search site">
+  <div class="search-modal-card">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-form-wrap">
+      <div style="color:#64748B; display:flex;">
+        {% render 'icon', name: 'search' %}
+      </div>
+      <input
+        type="search"
+        name="q"
+        id="SearchModalInput"
+        class="search-input-field"
+        placeholder="{{ 'general.search' | t }}"
+        autocomplete="off"
+      >
+      <input type="hidden" name="type" value="product">
+      <button type="submit" class="btn btn-primary btn-sm">
+        {{ 'general.search_submit' | t }}
+      </button>
+      <button type="button" class="drawer-close-btn" data-search-modal-close aria-label="Close search">
+        {% render 'icon', name: 'close' %}
+      </button>
+    </form>
+    <div class="search-quick-tags">
+      <span style="color:#64748B; font-weight:700;">Popular Industrial Searches:</span>
+      <a href="{{ routes.search_url }}?q=Transparent" class="search-tag-chip">Transparent BOPP</a>
+      <a href="{{ routes.search_url }}?q=Brown" class="search-tag-chip">Brown Carton Tape</a>
+      <a href="{{ routes.search_url }}?q=Fragile" class="search-tag-chip">Fragile Printed</a>
+      <a href="{{ routes.search_url }}?q=Handle+With+Care" class="search-tag-chip">Handle With Care</a>
+      <a href="{{ routes.search_url }}?q=72mm" class="search-tag-chip">72mm Wide</a>
+    </div>
+  </div>
+</div>

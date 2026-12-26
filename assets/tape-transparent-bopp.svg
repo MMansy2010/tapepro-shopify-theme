@@ -1,0 +1,40 @@
+<svg width="400" height="340" viewBox="0 0 400 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="transpGrad" x1="50" y1="50" x2="350" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#CBD5E1" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="transpRim" x1="80" y1="70" x2="320" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shadow -->
+  <ellipse cx="200" cy="285" rx="150" ry="32" fill="#0B192C" fill-opacity="0.18"/>
+
+  <!-- Cylinder Body (Clear film layers with internal core visible through transparency) -->
+  <path d="M50 140 C50 80, 350 80, 350 140 L350 220 C350 280, 50 280, 50 220 Z" fill="url(#transpGrad)" stroke="#94A3B8" stroke-width="2"/>
+
+  <!-- Top Rim -->
+  <ellipse cx="200" cy="140" rx="150" ry="55" fill="url(#transpRim)" stroke="#CBD5E1" stroke-width="3"/>
+
+  <!-- Concentric film windings -->
+  <ellipse cx="200" cy="140" rx="135" ry="48" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.5"/>
+  <ellipse cx="200" cy="140" rx="118" ry="41" fill="none" stroke="#94A3B8" stroke-opacity="0.6" stroke-width="1.5"/>
+  <ellipse cx="200" cy="140" rx="98" ry="34" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.5"/>
+
+  <!-- Cardboard Core 76mm -->
+  <ellipse cx="200" cy="140" rx="74" ry="26" fill="#D97706" stroke="#92400E" stroke-width="2"/>
+  <ellipse cx="200" cy="140" rx="66" ry="23" fill="#78350F"/>
+  <ellipse cx="200" cy="140" rx="52" ry="18" fill="#0B192C"/>
+  <ellipse cx="200" cy="140" rx="36" ry="12" fill="#020617"/>
+
+  <!-- Core Imprint -->
+  <text x="200" y="143" font-family="'Plus Jakarta Sans',sans-serif" font-weight="900" font-size="9" fill="#F59E0B" text-anchor="middle" letter-spacing="1">TAPEPRO CLEAR 50U</text>
+
+  <!-- Lead peel strip -->
+  <path d="M52 165 C0 190, 40 260, 140 275 L170 250 C80 235, 30 185, 60 155 Z" fill="#E2E8F0" fill-opacity="0.6" stroke="#94A3B8" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,70 @@
+{%- comment -%}
+  Announcement Bar Section
+{%- endcomment -%}
+{%- if section.settings.show_announcement -%}
+  <aside class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="container">
+      <div class="announcement-item">
+        <span class="announcement-highlight">{{ section.settings.highlight_text }}</span>
+        <span>{{ section.settings.text }}</span>
+      </div>
+
+      <div class="announcement-links">
+        {%- if section.settings.show_phone and settings.support_phone != blank -%}
+          <a href="tel:{{ settings.support_phone | replace: ' ', '' | replace: '(', '' | replace: ')', '' | replace: '-', '' }}" class="announcement-link">
+            {% render 'icon', name: 'phone' %}
+            <span>{{ settings.support_phone }}</span>
+          </a>
+        {%- endif -%}
+        {%- if section.settings.secondary_link != blank and section.settings.secondary_text != blank -%}
+          <a href="{{ section.settings.secondary_link }}" class="announcement-link">
+            <span>{{ section.settings.secondary_text }} &rarr;</span>
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </aside>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_announcement",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "highlight_text",
+      "label": "Highlight Prefix",
+      "default": "PACKAGING LOGISTICS:"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement Text",
+      "default": "Commercial freight delivery on case and pallet orders. Configurable in theme settings."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone",
+      "label": "Display Support Phone Number",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "secondary_text",
+      "label": "Secondary Link Label",
+      "default": "Commercial Order Inquiries"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary Link URL"
+    }
+  ]
+}
+{% endschema %}

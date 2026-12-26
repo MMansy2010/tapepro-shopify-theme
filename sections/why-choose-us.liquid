@@ -1,0 +1,128 @@
+{%- comment -%}
+  Packaging Advantages Section
+  Configurable via blocks in Shopify Theme Editor.
+  Uses neutral, professional marketing language without unsupported technical claims.
+{%- endcomment -%}
+
+<section class="section-spacing why-choose-section" aria-label="Packaging Advantages">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag" style="background:rgba(245, 158, 11, 0.2); border-color:rgba(245, 158, 11, 0.5); color:var(--color-accent);">
+        {{ section.settings.badge | default: 'Packaging Advantages' }}
+      </div>
+      <h2 class="section-title">{{ section.settings.title | default: 'Packaging Advantages' }}</h2>
+      <p class="section-subtitle">
+        {{ section.settings.subtitle | default: 'Key functional characteristics of commercial BOPP packaging tape for shipping and warehouse operations.' }}
+      </p>
+    </div>
+
+    <div class="features-grid">
+      {%- for block in section.blocks -%}
+        <div class="feature-box" {{ block.shopify_attributes }}>
+          <div class="feature-icon-wrap">
+            {% render 'icon', name: block.settings.icon %}
+          </div>
+          <h3 class="feature-title">{{ block.settings.title }}</h3>
+          <p class="feature-desc">{{ block.settings.description }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Packaging Advantages",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge",
+      "default": "Packaging Advantages"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Packaging Advantages"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Key functional characteristics of commercial BOPP packaging tape for shipping and warehouse operations."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "shield-check", "label": "Shield" },
+            { "value": "layers", "label": "Layers" },
+            { "value": "award", "label": "Award" },
+            { "value": "truck", "label": "Truck" }
+          ],
+          "default": "shield-check"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Pressure-Sensitive Adhesion"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Designed for straightforward manual or automated application on standard corrugated boxes and shipping cartons."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Packaging Advantages",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "shield-check",
+            "title": "Pressure-Sensitive Adhesion",
+            "description": "Designed for straightforward manual or automated application on standard corrugated boxes and shipping cartons."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "layers",
+            "title": "BOPP Film Structure",
+            "description": "Constructed with biaxially oriented polypropylene backing to support everyday carton packing and transit handling."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "award",
+            "title": "Temperature Adaptable",
+            "description": "Suitable for packaging operations across common commercial shipping, warehousing, and storage environments."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "truck",
+            "title": "Case & Pallet Configurations",
+            "description": "Offered in standard case quantities and bulk pallet options to fit diverse warehouse ordering schedules."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

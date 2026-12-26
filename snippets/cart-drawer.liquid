@@ -1,0 +1,119 @@
+{%- comment -%}
+  Shopify Ajax Cart Drawer Component
+  Real dynamic slide-out cart with quantity updates, removal, and live subtotal
+{%- endcomment -%}
+<div id="CartDrawerOverlay" class="cart-drawer-overlay"></div>
+
+<div id="CartDrawer" class="cart-drawer" role="dialog" aria-modal="true" aria-label="{{ 'cart.title' | t }}">
+  <!-- Drawer Header -->
+  <div class="drawer-header">
+    <div class="drawer-title">
+      {% render 'icon', name: 'cart' %}
+      <span>{{ 'cart.title' | t }}</span>
+    </div>
+    <button type="button" class="drawer-close-btn" data-cart-drawer-close aria-label="{{ 'general.close' | t }}">
+      {% render 'icon', name: 'close' %}
+    </button>
+  </div>
+
+  <!-- Free Shipping Progress Bar -->
+  {%- if settings.enable_free_shipping_bar -%}
+    <div class="shipping-bar-wrap">
+      <div id="ShippingBarText" class="shipping-bar-text">
+        {% render 'icon', name: 'truck' %}
+        <span>Calculating freight eligibility...</span>
+      </div>
+      <div class="shipping-progress-track">
+        <div id="ShippingProgressFill" class="shipping-progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <!-- Cart Items List (Rendered dynamically via theme.js & preloaded via Liquid) -->
+  <div id="CartDrawerItems" class="drawer-items-list">
+    {%- if cart.item_count == 0 -%}
+      <div class="cart-empty-state">
+        <div class="cart-empty-icon">
+          {% render 'icon', name: 'cart' %}
+        </div>
+        <h4 style="font-size:1.15rem; font-weight:700; margin-bottom:0.5rem; color:#0B192C;">{{ 'cart.empty' | t }}</h4>
+        <p style="color:#64748B; font-size:0.9rem; margin-bottom:1.5rem;">Select from our premium industrial BOPP tape options to build your order draft.</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary btn-sm" data-cart-drawer-close>{{ 'cart.empty_cta' | t }}</a>
+      </div>
+    {%- else -%}
+      {%- for item in cart.items -%}
+        <div class="drawer-item" data-key="{{ item.key }}">
+          <div class="drawer-item-img">
+            {%- if item.image -%}
+              <img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.title | escape }}" width="80" height="80" loading="lazy">
+            {%- else -%}
+              <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="20" stroke="#0B192C" stroke-width="4"/>
+                <circle cx="24" cy="24" r="8" fill="#F59E0B"/>
+              </svg>
+            {%- endif -%}
+          </div>
+          <div class="drawer-item-details">
+            <div class="drawer-item-title">{{ item.product.title }}</div>
+            {%- unless item.product.has_only_default_variant -%}
+              <div class="drawer-item-variant">{{ item.variant.title }}</div>
+            {%- endunless -%}
+            <div class="drawer-item-actions">
+              <div class="drawer-qty-stepper">
+                <button class="drawer-qty-btn" type="button" data-cart-qty-minus data-item-key="{{ item.key }}" data-current-qty="{{ item.quantity }}">-</button>
+                <span class="drawer-qty-val">{{ item.quantity }}</span>
+                <button class="drawer-qty-btn" type="button" data-cart-qty-plus data-item-key="{{ item.key }}" data-current-qty="{{ item.quantity }}">+</button>
+              </div>
+              <div class="drawer-item-price">{{ item.final_line_price | money }}</div>
+              <button type="button" class="drawer-item-remove" data-cart-item-remove data-item-key="{{ item.key }}" title="{{ 'cart.remove' | t }}">
+                {% render 'icon', name: 'close' %}
+              </button>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+
+  <!-- Cart Footer -->
+  <div class="drawer-footer">
+    {%- if settings.show_cart_notes -%}
+      <div style="margin-bottom:1rem;">
+        <details>
+          <summary style="font-size:0.85rem; font-weight:600; color:#64748B; cursor:pointer; padding:0.25rem 0;">
+            + Add Pallet / Shipping Instructions
+          </summary>
+          <textarea
+            name="note"
+            rows="2"
+            placeholder="{{ 'cart.notes_placeholder' | t }}"
+            style="width:100%; border:1px solid var(--color-border); border-radius:6px; padding:0.5rem; font-size:0.85rem; margin-top:0.5rem;"
+          >{{ cart.note }}</textarea>
+        </details>
+      </div>
+    {%- endif -%}
+
+    <div class="drawer-subtotal-row">
+      <span class="drawer-subtotal-label">{{ 'cart.subtotal' | t }}</span>
+      <span id="CartDrawerSubtotal" class="drawer-subtotal-val">{{ cart.total_price | money }}</span>
+    </div>
+    <div class="drawer-tax-notice">
+      {{ 'cart.taxes_shipping_at_checkout' | t }}
+    </div>
+
+    <div class="drawer-cta-group">
+      <form action="{{ routes.cart_url }}" method="post">
+        <button type="submit" name="checkout" class="btn btn-primary btn-block btn-lg" style="display:flex; align-items:center; justify-content:center; gap:0.5rem;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>{{ 'cart.checkout' | t }}</span>
+        </button>
+      </form>
+      <a href="{{ routes.cart_url }}" class="btn btn-outline btn-block btn-sm" style="margin-top:0.25rem;">
+        {{ 'cart.view_cart' | t }}
+      </a>
+    </div>
+  </div>
+</div>

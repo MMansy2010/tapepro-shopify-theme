@@ -1,0 +1,20 @@
+{%- comment -%}
+  Price snippet: renders price, compare-at price, and savings badge
+  Usage: {% render 'price', product: product, price_class: '' %}
+{%- endcomment -%}
+
+{%- liquid
+  assign target = product.selected_or_first_available_variant
+  assign compare_at_price = target.compare_at_price
+  assign price = target.price | default: 1999
+-%}
+
+<div class="product-pricing {{ price_class }}">
+  <span class="price-current">{{ price | money }}</span>
+  {%- if compare_at_price > price -%}
+    <span class="price-compare">{{ compare_at_price | money }}</span>
+    <span class="badge badge-warning" style="font-size:0.7rem; padding:0.15rem 0.4rem;">
+      Save {{ compare_at_price | minus: price | times: 100.0 | divided_by: compare_at_price | round }}%
+    </span>
+  {%- endif -%}
+</div>

@@ -1,0 +1,12 @@
+{
+  "name": "Search Page",
+  "sections": {
+    "main": {
+      "type": "main-search",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

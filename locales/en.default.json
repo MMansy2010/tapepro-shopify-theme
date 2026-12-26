@@ -1,0 +1,66 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "search": "Search tapes, specifications, SKU...",
+    "search_submit": "Search",
+    "close": "Close",
+    "phone": "Call",
+    "email": "Email",
+    "loading": "Loading...",
+    "newsletter_title": "Industrial Packaging Insider",
+    "newsletter_subtitle": "Receive quarterly wholesale pricing updates, commercial packaging news, and volume discounts.",
+    "newsletter_placeholder": "Enter your work or company email",
+    "newsletter_button": "Subscribe",
+    "newsletter_success": "Thank you for subscribing to TapePro Industrial updates!"
+  },
+  "header": {
+    "menu": "Menu",
+    "account": "Account",
+    "cart": "Cart",
+    "search": "Search Products"
+  },
+  "cart": {
+    "title": "Your Order Draft",
+    "empty": "Your cart is currently empty",
+    "empty_cta": "Browse Packaging Tapes",
+    "free_shipping_eligible": "You unlocked FREE Standard Freight Shipping!",
+    "free_shipping_remaining": "Add {{ amount }} more to qualify for FREE Shipping",
+    "subtotal": "Estimated Subtotal",
+    "taxes_shipping_at_checkout": "Taxes, volume discounts & freight calculated at checkout",
+    "checkout": "Proceed to Checkout",
+    "view_cart": "View Full Cart",
+    "quantity": "Quantity",
+    "remove": "Remove item",
+    "notes_placeholder": "Special packaging, delivery instructions or forklift requirements..."
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Temporarily Sold Out",
+      "unavailable": "Unavailable Configuration",
+      "vendor": "Brand",
+      "type": "Tape Category",
+      "sku": "SKU",
+      "width": "Tape Width",
+      "length": "Roll Length",
+      "thickness": "Micron Thickness",
+      "quantity": "Quantity (Cases / Rolls)",
+      "volume_discount": "Volume Tier Pricing",
+      "in_stock": "In Stock — Commercial Packaging Ready",
+      "specifications": "Technical Specifications",
+      "shipping_returns": "Shipping & Freight Details",
+      "compliance": "Compliance & Safety",
+      "bulk_inquiry": "Request Full Pallet / Bulk Order Quote"
+    }
+  },
+  "sections": {
+    "featured_products": {
+      "title": "Featured Commercial Tapes",
+      "view_all": "View All Packaging Tapes"
+    },
+    "categories": {
+      "title": "Industrial Grade Tape Solutions",
+      "subtitle": "Engineered for high-volume logistics, automated carton sealers, and extreme transit conditions."
+    }
+  }
+}
